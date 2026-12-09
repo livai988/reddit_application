@@ -90,6 +90,35 @@ class AuthRepository {
     }
   }
 
+  FutureEither<UserModel> signInAsGuest() async {
+    try {
+      final userCredential = await _auth.signInAnonymously();
+
+      final firebaseUser = userCredential.user;
+      if (firebaseUser == null) {
+        return left(Failure('Firebase did not return an authenticated user.'));
+      }
+
+      UserModel userModel;
+      userModel = UserModel(
+        name: 'Guest',
+        profilePic: Constants.avatarDefault,
+        banner: Constants.bannerDefault,
+        uid: firebaseUser.uid,
+        isAuthenticated: 'false',
+        karma: 0,
+        awards: [],
+      );
+
+      await _users.doc(firebaseUser.uid).set(userModel.toJson());
+      return right(userModel);
+    } on FirebaseException catch (e) {
+      return left(Failure(e.message ?? e.code));
+    } catch (e) {
+      return left(Failure(e.toString()));
+    }
+  }
+
   FutureEither<void> signOut() async {
     try {
       await _googleSignIn.signOut();
