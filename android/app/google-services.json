@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "259644901035",
+    "project_id": "reddit-clone-d6c35",
+    "storage_bucket": "reddit-clone-d6c35.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:259644901035:android:36fbaf936bac1349d3d9ee",
+        "android_client_info": {
+          "package_name": "com.example.reddit_application"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "259644901035-2n2uv3c9ushps671f3j9f17lthbmsqqu.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.reddit_application",
+            "certificate_hash": "70e3e8ca5fa74ec0187a0ece28134774da5398f0"
+          }
+        },
+        {
+          "client_id": "259644901035-7528flbhcrupqe2el84ro3h4sri5ph7j.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAVn9vvcOU9YzonJc3mo2-hUAZFKtgA7kc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "259644901035-7528flbhcrupqe2el84ro3h4sri5ph7j.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
