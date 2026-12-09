@@ -24,7 +24,7 @@ void main() {
       profilePic: 'https://example.com/profile.png',
       banner: 'https://example.com/banner.png',
       uid: 'test-user',
-      isAuthenticated: 'true',
+      isAuthenticated: true,
       karma: 0,
       awards: [],
     );

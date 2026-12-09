@@ -64,7 +64,7 @@ class AuthRepository {
           profilePic: firebaseUser.photoURL ?? Constants.avatarDefault,
           banner: Constants.bannerDefault,
           uid: firebaseUser.uid,
-          isAuthenticated: 'true',
+          isAuthenticated: true,
           karma: 0,
           awards: [
             'awesomeAns',
@@ -105,7 +105,7 @@ class AuthRepository {
         profilePic: Constants.avatarDefault,
         banner: Constants.bannerDefault,
         uid: firebaseUser.uid,
-        isAuthenticated: 'false',
+        isAuthenticated: false,
         karma: 0,
         awards: [],
       );

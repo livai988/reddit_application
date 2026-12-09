@@ -37,6 +37,23 @@ List<String> _awardsFromJson(Object? value) {
   throw FormatException('User awards must be a list or a string.');
 }
 
+bool _isAuthenticatedFromJson(Object? value) {
+  if (value is bool) return value;
+
+  if (value is String) {
+    switch (value.toLowerCase()) {
+      case 'true':
+        return true;
+      case 'false':
+        return false;
+      default:
+        return false;
+    }
+  }
+
+  return false;
+}
+
 @freezed
 abstract class UserModel with _$UserModel {
   const factory UserModel({
@@ -44,9 +61,9 @@ abstract class UserModel with _$UserModel {
     required String profilePic,
     required String banner,
     required String uid,
-    required String isAuthenticated,
     required int karma,
     @JsonKey(fromJson: _awardsFromJson) required List<String> awards,
+    @JsonKey(fromJson: _isAuthenticatedFromJson) required bool isAuthenticated,
   }) = _UserModel;
 
   factory UserModel.fromJson(Map<String, dynamic> json) =>

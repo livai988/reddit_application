@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$UserModel {
 
- String get name; String get profilePic; String get banner; String get uid; String get isAuthenticated; int get karma;@JsonKey(fromJson: _awardsFromJson) List<String> get awards;
+ String get name; String get profilePic; String get banner; String get uid; int get karma;@JsonKey(fromJson: _awardsFromJson) List<String> get awards;@JsonKey(fromJson: _isAuthenticatedFromJson) bool get isAuthenticated;
 /// Create a copy of UserModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $UserModelCopyWith<UserModel> get copyWith => _$UserModelCopyWithImpl<UserModel>
 @override
 bool operator ==(Object other) {
   final _this = this as UserModel;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserModel&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.profilePic, _this.profilePic) || other.profilePic == _this.profilePic)&&(identical(other.banner, _this.banner) || other.banner == _this.banner)&&(identical(other.uid, _this.uid) || other.uid == _this.uid)&&(identical(other.isAuthenticated, _this.isAuthenticated) || other.isAuthenticated == _this.isAuthenticated)&&(identical(other.karma, _this.karma) || other.karma == _this.karma)&&const DeepCollectionEquality().equals(other.awards, _this.awards));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserModel&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.profilePic, _this.profilePic) || other.profilePic == _this.profilePic)&&(identical(other.banner, _this.banner) || other.banner == _this.banner)&&(identical(other.uid, _this.uid) || other.uid == _this.uid)&&(identical(other.karma, _this.karma) || other.karma == _this.karma)&&const DeepCollectionEquality().equals(other.awards, _this.awards)&&(identical(other.isAuthenticated, _this.isAuthenticated) || other.isAuthenticated == _this.isAuthenticated));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as UserModel;
-  return Object.hash(runtimeType,_this.name,_this.profilePic,_this.banner,_this.uid,_this.isAuthenticated,_this.karma,const DeepCollectionEquality().hash(_this.awards));
+  return Object.hash(runtimeType,_this.name,_this.profilePic,_this.banner,_this.uid,_this.karma,const DeepCollectionEquality().hash(_this.awards),_this.isAuthenticated);
 }
 
 @override
 String toString() {
   final _this = this as UserModel;
-  return 'UserModel(name: ${_this.name}, profilePic: ${_this.profilePic}, banner: ${_this.banner}, uid: ${_this.uid}, isAuthenticated: ${_this.isAuthenticated}, karma: ${_this.karma}, awards: ${_this.awards})';
+  return 'UserModel(name: ${_this.name}, profilePic: ${_this.profilePic}, banner: ${_this.banner}, uid: ${_this.uid}, karma: ${_this.karma}, awards: ${_this.awards}, isAuthenticated: ${_this.isAuthenticated})';
 }
 
 
@@ -54,7 +54,7 @@ abstract mixin class $UserModelCopyWith<$Res>  {
   factory $UserModelCopyWith(UserModel value, $Res Function(UserModel) _then) = _$UserModelCopyWithImpl;
 @useResult
 $Res call({
- String name, String profilePic, String banner, String uid, String isAuthenticated, int karma,@JsonKey(fromJson: _awardsFromJson) List<String> awards
+ String name, String profilePic, String banner, String uid, int karma,@JsonKey(fromJson: _awardsFromJson) List<String> awards,@JsonKey(fromJson: _isAuthenticatedFromJson) bool isAuthenticated
 });
 
 
@@ -71,16 +71,16 @@ class _$UserModelCopyWithImpl<$Res>
 
 /// Create a copy of UserModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? name = null,Object? profilePic = null,Object? banner = null,Object? uid = null,Object? isAuthenticated = null,Object? karma = null,Object? awards = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? name = null,Object? profilePic = null,Object? banner = null,Object? uid = null,Object? karma = null,Object? awards = null,Object? isAuthenticated = null,}) {
   return _then(UserModel(
 name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,profilePic: null == profilePic ? _self.profilePic : profilePic // ignore: cast_nullable_to_non_nullable
 as String,banner: null == banner ? _self.banner : banner // ignore: cast_nullable_to_non_nullable
 as String,uid: null == uid ? _self.uid : uid // ignore: cast_nullable_to_non_nullable
-as String,isAuthenticated: null == isAuthenticated ? _self.isAuthenticated : isAuthenticated // ignore: cast_nullable_to_non_nullable
 as String,karma: null == karma ? _self.karma : karma // ignore: cast_nullable_to_non_nullable
 as int,awards: null == awards ? _self.awards : awards // ignore: cast_nullable_to_non_nullable
-as List<String>,
+as List<String>,isAuthenticated: null == isAuthenticated ? _self.isAuthenticated : isAuthenticated // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 
@@ -165,10 +165,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String name,  String profilePic,  String banner,  String uid,  String isAuthenticated,  int karma, @JsonKey(fromJson: _awardsFromJson)  List<String> awards)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String name,  String profilePic,  String banner,  String uid,  int karma, @JsonKey(fromJson: _awardsFromJson)  List<String> awards, @JsonKey(fromJson: _isAuthenticatedFromJson)  bool isAuthenticated)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _UserModel() when $default != null:
-return $default(_that.name,_that.profilePic,_that.banner,_that.uid,_that.isAuthenticated,_that.karma,_that.awards);case _:
+return $default(_that.name,_that.profilePic,_that.banner,_that.uid,_that.karma,_that.awards,_that.isAuthenticated);case _:
   return orElse();
 
 }
@@ -186,10 +186,10 @@ return $default(_that.name,_that.profilePic,_that.banner,_that.uid,_that.isAuthe
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String name,  String profilePic,  String banner,  String uid,  String isAuthenticated,  int karma, @JsonKey(fromJson: _awardsFromJson)  List<String> awards)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String name,  String profilePic,  String banner,  String uid,  int karma, @JsonKey(fromJson: _awardsFromJson)  List<String> awards, @JsonKey(fromJson: _isAuthenticatedFromJson)  bool isAuthenticated)  $default,) {final _that = this;
 switch (_that) {
 case _UserModel():
-return $default(_that.name,_that.profilePic,_that.banner,_that.uid,_that.isAuthenticated,_that.karma,_that.awards);case _:
+return $default(_that.name,_that.profilePic,_that.banner,_that.uid,_that.karma,_that.awards,_that.isAuthenticated);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -206,10 +206,10 @@ return $default(_that.name,_that.profilePic,_that.banner,_that.uid,_that.isAuthe
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String name,  String profilePic,  String banner,  String uid,  String isAuthenticated,  int karma, @JsonKey(fromJson: _awardsFromJson)  List<String> awards)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String name,  String profilePic,  String banner,  String uid,  int karma, @JsonKey(fromJson: _awardsFromJson)  List<String> awards, @JsonKey(fromJson: _isAuthenticatedFromJson)  bool isAuthenticated)?  $default,) {final _that = this;
 switch (_that) {
 case _UserModel() when $default != null:
-return $default(_that.name,_that.profilePic,_that.banner,_that.uid,_that.isAuthenticated,_that.karma,_that.awards);case _:
+return $default(_that.name,_that.profilePic,_that.banner,_that.uid,_that.karma,_that.awards,_that.isAuthenticated);case _:
   return null;
 
 }
@@ -221,14 +221,13 @@ return $default(_that.name,_that.profilePic,_that.banner,_that.uid,_that.isAuthe
 @JsonSerializable()
 
 class _UserModel implements UserModel {
-  const _UserModel({required this.name, required this.profilePic, required this.banner, required this.uid, required this.isAuthenticated, required this.karma, @JsonKey(fromJson: _awardsFromJson) required  List<String> awards}): _awards = awards;
+  const _UserModel({required this.name, required this.profilePic, required this.banner, required this.uid, required this.karma, @JsonKey(fromJson: _awardsFromJson) required  List<String> awards, @JsonKey(fromJson: _isAuthenticatedFromJson) required this.isAuthenticated}): _awards = awards;
   factory _UserModel.fromJson(Map<String, dynamic> json) => _$UserModelFromJson(json);
 
 @override final  String name;
 @override final  String profilePic;
 @override final  String banner;
 @override final  String uid;
-@override final  String isAuthenticated;
 @override final  int karma;
  final  List<String> _awards;
 @override@JsonKey(fromJson: _awardsFromJson) List<String> get awards {
@@ -237,6 +236,7 @@ class _UserModel implements UserModel {
   return EqualUnmodifiableListView(_awards);
 }
 
+@override@JsonKey(fromJson: _isAuthenticatedFromJson) final  bool isAuthenticated;
 
 /// Create a copy of UserModel
 /// with the given fields replaced by the non-null parameter values.
@@ -251,18 +251,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _UserModel&&(identical(other.name, name) || other.name == name)&&(identical(other.profilePic, profilePic) || other.profilePic == profilePic)&&(identical(other.banner, banner) || other.banner == banner)&&(identical(other.uid, uid) || other.uid == uid)&&(identical(other.isAuthenticated, isAuthenticated) || other.isAuthenticated == isAuthenticated)&&(identical(other.karma, karma) || other.karma == karma)&&const DeepCollectionEquality().equals(other.awards, _awards));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _UserModel&&(identical(other.name, name) || other.name == name)&&(identical(other.profilePic, profilePic) || other.profilePic == profilePic)&&(identical(other.banner, banner) || other.banner == banner)&&(identical(other.uid, uid) || other.uid == uid)&&(identical(other.karma, karma) || other.karma == karma)&&const DeepCollectionEquality().equals(other.awards, _awards)&&(identical(other.isAuthenticated, isAuthenticated) || other.isAuthenticated == isAuthenticated));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,name,profilePic,banner,uid,isAuthenticated,karma,const DeepCollectionEquality().hash(_awards));
+    return Object.hash(runtimeType,name,profilePic,banner,uid,karma,const DeepCollectionEquality().hash(_awards),isAuthenticated);
 }
 
 @override
 String toString() {
-    return 'UserModel(name: $name, profilePic: $profilePic, banner: $banner, uid: $uid, isAuthenticated: $isAuthenticated, karma: $karma, awards: $awards)';
+    return 'UserModel(name: $name, profilePic: $profilePic, banner: $banner, uid: $uid, karma: $karma, awards: $awards, isAuthenticated: $isAuthenticated)';
 }
 
 
@@ -273,7 +273,7 @@ abstract mixin class _$UserModelCopyWith<$Res> implements $UserModelCopyWith<$Re
   factory _$UserModelCopyWith(_UserModel value, $Res Function(_UserModel) _then) = __$UserModelCopyWithImpl;
 @override @useResult
 $Res call({
- String name, String profilePic, String banner, String uid, String isAuthenticated, int karma,@JsonKey(fromJson: _awardsFromJson) List<String> awards
+ String name, String profilePic, String banner, String uid, int karma,@JsonKey(fromJson: _awardsFromJson) List<String> awards,@JsonKey(fromJson: _isAuthenticatedFromJson) bool isAuthenticated
 });
 
 
@@ -290,16 +290,16 @@ class __$UserModelCopyWithImpl<$Res>
 
 /// Create a copy of UserModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? name = null,Object? profilePic = null,Object? banner = null,Object? uid = null,Object? isAuthenticated = null,Object? karma = null,Object? awards = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? name = null,Object? profilePic = null,Object? banner = null,Object? uid = null,Object? karma = null,Object? awards = null,Object? isAuthenticated = null,}) {
   return _then(_UserModel(
 name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,profilePic: null == profilePic ? _self.profilePic : profilePic // ignore: cast_nullable_to_non_nullable
 as String,banner: null == banner ? _self.banner : banner // ignore: cast_nullable_to_non_nullable
 as String,uid: null == uid ? _self.uid : uid // ignore: cast_nullable_to_non_nullable
-as String,isAuthenticated: null == isAuthenticated ? _self.isAuthenticated : isAuthenticated // ignore: cast_nullable_to_non_nullable
 as String,karma: null == karma ? _self.karma : karma // ignore: cast_nullable_to_non_nullable
 as int,awards: null == awards ? _self._awards : awards // ignore: cast_nullable_to_non_nullable
-as List<String>,
+as List<String>,isAuthenticated: null == isAuthenticated ? _self.isAuthenticated : isAuthenticated // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 
