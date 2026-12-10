@@ -32,6 +32,11 @@ Stream<List<PostModel>> userPosts(Ref ref, List<Community> userCommunities) {
 }
 
 @riverpod
+Stream<List<PostModel>> guestPosts(Ref ref) {
+  return ref.watch(postControllerProvider.notifier).fetchGuestPosts();
+}
+
+@riverpod
 class PostController extends _$PostController {
   @override
   FutureOr<void> build() {
@@ -215,6 +220,10 @@ class PostController extends _$PostController {
     }
 
     return Stream.value([]);
+  }
+
+  Stream<List<PostModel>> fetchGuestPosts() {
+    return _postRepository.fetchGuestPosts();
   }
 
   Future<void> deletePost(PostModel post) async {

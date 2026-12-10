@@ -51,6 +51,8 @@ class CommunityListDrawer extends ConsumerWidget {
                       ),
                     ),
                     error: (error, stackTrace) {
+                      print('Error: $error');
+                      print('Stack Trace: $stackTrace');
                       return Center(child: ErrorText(text: error.toString()));
                     },
                     loading: () => const Center(child: Loader()),

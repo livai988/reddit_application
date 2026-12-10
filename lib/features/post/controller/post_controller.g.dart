@@ -230,6 +230,45 @@ final class UserPostsFamily extends $Family
   String toString() => r'userPostsProvider';
 }
 
+@ProviderFor(guestPosts)
+final guestPostsProvider = GuestPostsProvider._();
+
+final class GuestPostsProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<List<PostModel>>,
+          List<PostModel>,
+          Stream<List<PostModel>>
+        >
+    with $FutureModifier<List<PostModel>>, $StreamProvider<List<PostModel>> {
+  GuestPostsProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'guestPostsProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$guestPostsHash();
+
+  @$internal
+  @override
+  $StreamProviderElement<List<PostModel>> $createElement(
+    $ProviderPointer pointer,
+  ) => $StreamProviderElement(pointer);
+
+  @override
+  Stream<List<PostModel>> create(Ref ref) {
+    return guestPosts(ref);
+  }
+}
+
+String _$guestPostsHash() => r'd45c2ce6106a063b90c849b55dd8e7e0c396a2af';
+
 @ProviderFor(PostController)
 final postControllerProvider = PostControllerProvider._();
 
@@ -254,7 +293,7 @@ final class PostControllerProvider
   PostController create() => PostController();
 }
 
-String _$postControllerHash() => r'69f0fe3267bcc91512b9992ac7920a62ed7da7d9';
+String _$postControllerHash() => r'8db694b1b532574b74e7751cccc0a28be1e2430b';
 
 abstract class _$PostController extends $AsyncNotifier<void> {
   FutureOr<void> build();

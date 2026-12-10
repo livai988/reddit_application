@@ -52,8 +52,8 @@ class _CommunityScreenState extends ConsumerState<CommunityScreen> {
     final user = ref
         .watch(userProfileProvider)
         .whenOrNull(data: (user) => user);
-    final isGuest = user?.isAuthenticated == false;
     final uid = user?.uid;
+    final isGuest = user?.isAuthenticated == false;
     final isJoining = ref.watch(communityControllerProvider).isLoading;
     return Scaffold(
       body: ref

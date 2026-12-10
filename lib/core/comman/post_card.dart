@@ -67,7 +67,6 @@ class _PostCardState extends ConsumerState<PostCard> {
         .watch(userProfileProvider)
         .whenOrNull(data: (user) => user);
     final isGuest = user?.isAuthenticated == false;
-
     final userAwards = user?.awards ?? const <String>[];
     final isLoading = ref.watch(postControllerProvider).isLoading;
 
@@ -303,39 +302,45 @@ class _PostCardState extends ConsumerState<PostCard> {
                                         const Center(child: Loader()),
                                   ),
                               IconButton(
-                                onPressed: () => showDialog(
-                                  context: context,
-                                  builder: (context) {
-                                    return Dialog(
-                                      child: Padding(
-                                        padding: const EdgeInsets.all(20),
-                                        child: GridView.builder(
-                                          shrinkWrap: true,
-                                          gridDelegate:
-                                              SliverGridDelegateWithFixedCrossAxisCount(
-                                                crossAxisCount: 4,
-                                              ),
-                                          itemCount: userAwards.length,
-                                          itemBuilder: (context, index) {
-                                            final award = userAwards[index];
-                                            final awardAsset =
-                                                Constants.awards[award];
-                                            if (awardAsset == null) {
-                                              return const SizedBox.shrink();
-                                            }
+                                onPressed: isGuest
+                                    ? () {}
+                                    : () => showDialog(
+                                        context: context,
+                                        builder: (context) {
+                                          return Dialog(
+                                            child: Padding(
+                                              padding: const EdgeInsets.all(20),
+                                              child: GridView.builder(
+                                                shrinkWrap: true,
+                                                gridDelegate:
+                                                    SliverGridDelegateWithFixedCrossAxisCount(
+                                                      crossAxisCount: 4,
+                                                    ),
+                                                itemCount: userAwards.length,
+                                                itemBuilder: (context, index) {
+                                                  final award =
+                                                      userAwards[index];
+                                                  final awardAsset =
+                                                      Constants.awards[award];
+                                                  if (awardAsset == null) {
+                                                    return const SizedBox.shrink();
+                                                  }
 
-                                            return Padding(
-                                              padding: const EdgeInsets.all(
-                                                10.0,
+                                                  return Padding(
+                                                    padding:
+                                                        const EdgeInsets.all(
+                                                          10.0,
+                                                        ),
+                                                    child: Image.asset(
+                                                      awardAsset,
+                                                    ),
+                                                  );
+                                                },
                                               ),
-                                              child: Image.asset(awardAsset),
-                                            );
-                                          },
-                                        ),
+                                            ),
+                                          );
+                                        },
                                       ),
-                                    );
-                                  },
-                                ),
                                 icon: const Icon(Icons.card_giftcard_outlined),
                               ),
                             ],

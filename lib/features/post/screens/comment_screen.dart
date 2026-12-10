@@ -5,6 +5,7 @@ import 'package:reddit_application/core/comman/error_text.dart';
 import 'package:reddit_application/core/comman/loader.dart';
 import 'package:reddit_application/core/comman/post_card.dart';
 import 'package:reddit_application/core/utils.dart';
+import 'package:reddit_application/features/auth/controller/auth_controller.dart';
 import 'package:reddit_application/features/post/controller/post_controller.dart';
 
 class CommentScreen extends ConsumerStatefulWidget {
@@ -56,6 +57,10 @@ class _CommentScreenState extends ConsumerState<CommentScreen> {
   Widget build(BuildContext context) {
     final isSubmitting = ref.watch(postControllerProvider).isLoading;
     final comments = ref.watch(fetchPostsCommentsProvider(widget.postId));
+    final user = ref
+        .watch(userProfileProvider)
+        .whenOrNull(data: (user) => user);
+    final isGuest = user?.isAuthenticated == false;
 
     return SafeArea(
       child: Scaffold(
@@ -79,20 +84,21 @@ class _CommentScreenState extends ConsumerState<CommentScreen> {
                       loading: () => const Center(child: Loader()),
                     ),
                   ),
-                  TextField(
-                    controller: commentController,
-                    textInputAction: TextInputAction.send,
-                    onSubmitted: (_) => addComment(),
-                    decoration: InputDecoration(
-                      hintText: 'What are your thoughts?',
-                      filled: true,
-                      border: InputBorder.none,
-                      suffixIcon: IconButton(
-                        onPressed: isSubmitting ? null : addComment,
-                        icon: const Icon(Icons.send),
+                  if (!isGuest)
+                    TextField(
+                      controller: commentController,
+                      textInputAction: TextInputAction.send,
+                      onSubmitted: (_) => addComment(),
+                      decoration: InputDecoration(
+                        hintText: 'What are your thoughts?',
+                        filled: true,
+                        border: InputBorder.none,
+                        suffixIcon: IconButton(
+                          onPressed: isSubmitting ? null : addComment,
+                          icon: const Icon(Icons.send),
+                        ),
                       ),
                     ),
-                  ),
                 ],
               ),
               error: (error, stackTrace) =>
