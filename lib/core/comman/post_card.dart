@@ -66,6 +66,8 @@ class _PostCardState extends ConsumerState<PostCard> {
     final user = ref
         .watch(userProfileProvider)
         .whenOrNull(data: (user) => user);
+    final isGuest = user?.isAuthenticated == false;
+
     final userAwards = user?.awards ?? const <String>[];
     final isLoading = ref.watch(postControllerProvider).isLoading;
 
@@ -157,7 +159,8 @@ class _PostCardState extends ConsumerState<PostCard> {
                                     itemCount: widget.post.awards.length,
                                     itemBuilder: (context, index) {
                                       final award = widget.post.awards[index];
-                                      final awardAsset = Constants.awards[award];
+                                      final awardAsset =
+                                          Constants.awards[award];
                                       if (awardAsset == null) {
                                         return const SizedBox.shrink();
                                       }
@@ -222,7 +225,7 @@ class _PostCardState extends ConsumerState<PostCard> {
                               Row(
                                 children: [
                                   IconButton(
-                                    onPressed: upvote,
+                                    onPressed: isGuest ? () {} : upvote,
                                     icon: Icon(
                                       Constants.up,
                                       color:
@@ -238,7 +241,7 @@ class _PostCardState extends ConsumerState<PostCard> {
                                     style: const TextStyle(fontSize: 17),
                                   ),
                                   IconButton(
-                                    onPressed: downvote,
+                                    onPressed: isGuest ? () {} : downvote,
                                     icon: Icon(
                                       Constants.down,
                                       color:
@@ -314,20 +317,18 @@ class _PostCardState extends ConsumerState<PostCard> {
                                               ),
                                           itemCount: userAwards.length,
                                           itemBuilder: (context, index) {
-                                                  final award = userAwards[index];
-                                                  final awardAsset =
-                                                      Constants.awards[award];
-                                                  if (awardAsset == null) {
-                                                    return const SizedBox.shrink();
-                                                  }
+                                            final award = userAwards[index];
+                                            final awardAsset =
+                                                Constants.awards[award];
+                                            if (awardAsset == null) {
+                                              return const SizedBox.shrink();
+                                            }
 
                                             return Padding(
                                               padding: const EdgeInsets.all(
                                                 10.0,
                                               ),
-                                              child: Image.asset(
-                                                      awardAsset,
-                                              ),
+                                              child: Image.asset(awardAsset),
                                             );
                                           },
                                         ),

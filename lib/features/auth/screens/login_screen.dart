@@ -10,7 +10,7 @@ class LoginScreen extends ConsumerWidget {
   const LoginScreen({super.key});
 
   void signInAsGuest(WidgetRef ref) {
-    ref.read(authControllerProvider.notifier).signInAsGuest(false);
+    ref.read(authControllerProvider.notifier).signInAsGuest();
   }
 
   @override

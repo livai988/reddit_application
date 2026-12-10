@@ -49,8 +49,11 @@ class _CommunityScreenState extends ConsumerState<CommunityScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final user = ref.watch(userProfileProvider);
-    final uid = user.whenOrNull(data: (user) => user!.uid);
+    final user = ref
+        .watch(userProfileProvider)
+        .whenOrNull(data: (user) => user);
+    final isGuest = user?.isAuthenticated == false;
+    final uid = user?.uid;
     final isJoining = ref.watch(communityControllerProvider).isLoading;
     return Scaffold(
       body: ref
@@ -96,39 +99,46 @@ class _CommunityScreenState extends ConsumerState<CommunityScreen> {
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
-                            community.mods.contains(uid)
-                                ? OutlinedButton(
-                                    onPressed: () {
-                                      context.push('/mod-tools/${widget.name}');
-                                    },
-                                    style: OutlinedButton.styleFrom(
-                                      shape: RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.circular(20),
+                            if (!isGuest)
+                              community.mods.contains(uid)
+                                  ? OutlinedButton(
+                                      onPressed: () {
+                                        context.push(
+                                          '/mod-tools/${widget.name}',
+                                        );
+                                      },
+                                      style: OutlinedButton.styleFrom(
+                                        shape: RoundedRectangleBorder(
+                                          borderRadius: BorderRadius.circular(
+                                            20,
+                                          ),
+                                        ),
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 35,
+                                        ),
                                       ),
-                                      padding: const EdgeInsets.symmetric(
-                                        horizontal: 35,
+                                      child: const Text('Mod Tools'),
+                                    )
+                                  : OutlinedButton(
+                                      onPressed: isJoining
+                                          ? null
+                                          : () => joinCommunity(community),
+                                      style: OutlinedButton.styleFrom(
+                                        shape: RoundedRectangleBorder(
+                                          borderRadius: BorderRadius.circular(
+                                            20,
+                                          ),
+                                        ),
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 35,
+                                        ),
+                                      ),
+                                      child: Text(
+                                        community.members.contains(uid)
+                                            ? 'Joined'
+                                            : 'Join',
                                       ),
                                     ),
-                                    child: const Text('Mod Tools'),
-                                  )
-                                : OutlinedButton(
-                                    onPressed: isJoining
-                                        ? null
-                                        : () => joinCommunity(community),
-                                    style: OutlinedButton.styleFrom(
-                                      shape: RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.circular(20),
-                                      ),
-                                      padding: const EdgeInsets.symmetric(
-                                        horizontal: 35,
-                                      ),
-                                    ),
-                                    child: Text(
-                                      community.members.contains(uid)
-                                          ? 'Joined'
-                                          : 'Join',
-                                    ),
-                                  ),
                           ],
                         ),
                         Padding(

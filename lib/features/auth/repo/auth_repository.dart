@@ -57,7 +57,6 @@ class AuthRepository {
           credential,
         );
       }
-
       final firebaseUser = userCredential.user;
       if (firebaseUser == null) {
         return left(Failure('Firebase did not return an authenticated user.'));

@@ -7,17 +7,17 @@ class SignInButton extends ConsumerWidget {
   final bool isFromLogin;
   const SignInButton({super.key, this.isFromLogin = true});
 
+  void signInWithGoogle(WidgetRef ref) {
+    ref.read(authControllerProvider.notifier).signInWithGoogle(isFromLogin);
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final isLoading = ref.watch(authControllerProvider).isLoading;
     return Padding(
       padding: const EdgeInsets.all(18.0),
       child: ElevatedButton.icon(
-        onPressed: isLoading
-            ? null
-            : () => ref
-                  .read(authControllerProvider.notifier)
-                  .signInWithGoogle(isFromLogin),
+        onPressed: isLoading ? null : () => signInWithGoogle(ref),
         icon: Image.asset(Constants.googlePath, width: 35),
         label: const Text(
           'Continue with Google',

@@ -36,6 +36,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
     final profileState = ref.watch(userProfileProvider);
     final user = profileState.whenOrNull(data: (user) => user);
+    final isGuest = user?.isAuthenticated == false;
     final authActionLoading = ref.watch(authControllerProvider).isLoading;
 
     return Scaffold(
@@ -80,7 +81,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         ],
       ),
       drawer: const CommunityListDrawer(),
-      endDrawer: const ProfileDrawer(),
+      endDrawer: isGuest ? null : const ProfileDrawer(),
       body: profileState.when(
         data: (user) => user == null
             ? const Center(child: Loader())

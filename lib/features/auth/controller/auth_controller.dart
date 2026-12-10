@@ -70,7 +70,7 @@ class AuthController extends _$AuthController {
     });
   }
 
-  Future<void> signInAsGuest(bool isFromLogin) async {
+  Future<void> signInAsGuest() async {
     state = const AsyncValue.loading();
 
     state = await AsyncValue.guard(() async {
