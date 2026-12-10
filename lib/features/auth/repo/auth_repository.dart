@@ -38,7 +38,7 @@ class AuthRepository {
   CollectionReference<Map<String, dynamic>> get _users =>
       _firestore.collection(FirebaseConstants.usersCollection);
 
-  FutureEither<UserModel> signInWithGoogle() async {
+  FutureEither<UserModel> signInWithGoogle(bool isFromLogin) async {
     try {
       final GoogleSignInAccount googleUser = await _googleSignIn.authenticate();
       final googleAuth = googleUser.authentication;
@@ -49,9 +49,15 @@ class AuthRepository {
 
       final credential = GoogleAuthProvider.credential(idToken: idToken);
 
-      final UserCredential userCredential = await _auth.signInWithCredential(
-        credential,
-      );
+      UserCredential userCredential;
+      if (isFromLogin) {
+        userCredential = await _auth.signInWithCredential(credential);
+      } else {
+        userCredential = await _auth.currentUser!.linkWithCredential(
+          credential,
+        );
+      }
+
       final firebaseUser = userCredential.user;
       if (firebaseUser == null) {
         return left(Failure('Firebase did not return an authenticated user.'));

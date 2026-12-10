@@ -4,7 +4,8 @@ import 'package:reddit_application/core/constants/constants.dart';
 import 'package:reddit_application/features/auth/controller/auth_controller.dart';
 
 class SignInButton extends ConsumerWidget {
-  const SignInButton({super.key});
+  final bool isFromLogin;
+  const SignInButton({super.key, this.isFromLogin = true});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -14,8 +15,9 @@ class SignInButton extends ConsumerWidget {
       child: ElevatedButton.icon(
         onPressed: isLoading
             ? null
-            : () =>
-                  ref.read(authControllerProvider.notifier).signInWithGoogle(),
+            : () => ref
+                  .read(authControllerProvider.notifier)
+                  .signInWithGoogle(isFromLogin),
         icon: Image.asset(Constants.googlePath, width: 35),
         label: const Text(
           'Continue with Google',

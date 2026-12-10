@@ -9,6 +9,10 @@ import 'package:reddit_application/features/auth/controller/auth_controller.dart
 class LoginScreen extends ConsumerWidget {
   const LoginScreen({super.key});
 
+  void signInAsGuest(WidgetRef ref) {
+    ref.read(authControllerProvider.notifier).signInAsGuest(false);
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     ref.listen(authControllerProvider, (_, state) {
@@ -29,7 +33,7 @@ class LoginScreen extends ConsumerWidget {
         title: Image.asset(Constants.logoPath, height: 40),
         actions: [
           TextButton(
-            onPressed: () {},
+            onPressed: () => signInAsGuest(ref),
             child: const Text(
               'Skip',
               style: TextStyle(fontWeight: FontWeight.bold),

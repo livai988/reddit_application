@@ -61,11 +61,20 @@ class AuthController extends _$AuthController {
 
   AuthRepository get _authRepository => ref.read(authRepositoryProvider);
 
-  Future<void> signInWithGoogle() async {
+  Future<void> signInWithGoogle(bool isFromLogin) async {
     state = const AsyncValue.loading();
 
     state = await AsyncValue.guard(() async {
-      final result = await _authRepository.signInWithGoogle();
+      final result = await _authRepository.signInWithGoogle(isFromLogin);
+      result.fold((failure) => throw failure, (_) {});
+    });
+  }
+
+  Future<void> signInAsGuest(bool isFromLogin) async {
+    state = const AsyncValue.loading();
+
+    state = await AsyncValue.guard(() async {
+      final result = await _authRepository.signInAsGuest();
       result.fold((failure) => throw failure, (_) {});
     });
   }
