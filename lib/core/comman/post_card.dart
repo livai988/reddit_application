@@ -70,291 +70,307 @@ class _PostCardState extends ConsumerState<PostCard> {
     final userAwards = user?.awards ?? const <String>[];
     final isLoading = ref.watch(postControllerProvider).isLoading;
 
-    return Column(
-      children: [
-        Container(
-          decoration: BoxDecoration(
-            color: currentTheme.drawerTheme.backgroundColor,
-          ),
-          padding: const EdgeInsets.symmetric(vertical: 10),
-          child: Row(
+    final theme = Theme.of(context);
+    final score = widget.post.upVotes.length - widget.post.downVotes.length;
+
+    return Container(
+      width: double.infinity,
+      margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color:
+            currentTheme.drawerTheme.backgroundColor ??
+            currentTheme.colorScheme.surface,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: currentTheme.colorScheme.outlineVariant),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
             children: [
+              InkWell(
+                customBorder: const CircleBorder(),
+                onTap: () => context.push('r/${widget.post.communityName}'),
+                child: CircleAvatar(
+                  backgroundImage: NetworkImage(
+                    widget.post.communityProfilePic,
+                  ),
+                  radius: 18,
+                ),
+              ),
+              const SizedBox(width: 10),
               Expanded(
                 child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        vertical: 4,
-                        horizontal: 16,
-                      ).copyWith(right: 0),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Row(
-                                children: [
-                                  GestureDetector(
-                                    onTap: () => context.push(
-                                      'r/${widget.post.communityName}',
-                                    ),
-                                    child: CircleAvatar(
-                                      backgroundImage: NetworkImage(
-                                        widget.post.communityProfilePic,
-                                      ),
-                                      radius: 16,
-                                    ),
-                                  ),
-                                  Padding(
-                                    padding: const EdgeInsetsGeometry.only(
-                                      left: 8,
-                                    ),
-                                    child: Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        Text(
-                                          'r/${widget.post.communityName}',
-                                          style: TextStyle(
-                                            fontSize: 16,
-                                            fontWeight: FontWeight.bold,
-                                          ),
-                                        ),
-                                        GestureDetector(
-                                          onTap: () => context.push(
-                                            '/u/${widget.post.uid}',
-                                          ),
-                                          child: Text(
-                                            'u/${widget.post.username}',
-                                            style: TextStyle(
-                                              fontSize: 12,
-                                              fontWeight: FontWeight.bold,
-                                            ),
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              if (widget.post.uid == user?.uid)
-                                IconButton(
-                                  onPressed: isLoading
-                                      ? null
-                                      : () => deletePost(ref, context),
-                                  icon: const Icon(Icons.delete),
-                                  color: Pallete.redColor,
-                                ),
-                            ],
-                          ),
-                          Builder(
-                            builder: (context) {
-                              if (widget.post.awards.isNotEmpty) {
-                                return SizedBox(
-                                  height: 25,
-                                  child: ListView.builder(
-                                    scrollDirection: Axis.horizontal,
-                                    itemCount: widget.post.awards.length,
-                                    itemBuilder: (context, index) {
-                                      final award = widget.post.awards[index];
-                                      final awardAsset =
-                                          Constants.awards[award];
-                                      if (awardAsset == null) {
-                                        return const SizedBox.shrink();
-                                      }
-                                      return Image.asset(
-                                        awardAsset,
-                                        height: 23,
-                                      );
-                                    },
-                                  ),
-                                );
-                              }
-                              return SizedBox.shrink();
-                            },
-                          ),
-                          Padding(
-                            padding: const EdgeInsets.only(top: 10.0),
-                            child: Text(
-                              widget.post.title,
-                              style: const TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          ),
-                          if (isTypeImage)
-                            SizedBox(
-                              height: MediaQuery.of(context).size.height * 0.35,
-                              width: double.infinity,
-                              child: Image.network(
-                                widget.post.link!,
-                                fit: BoxFit.cover,
-                              ),
-                            ),
-                          if (isTypeLink)
-                            Padding(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 10.0,
-                              ),
-                              child: SizedBox(
-                                child: AnyLinkPreview(
-                                  displayDirection:
-                                      UIDirection.uiDirectionHorizontal,
-                                  link: widget.post.link!,
-                                ),
-                              ),
-                            ),
-                          if (isTypeText)
-                            Container(
-                              alignment: Alignment.bottomLeft,
-                              child: Padding(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 15.0,
-                                ),
-                                child: Text(
-                                  widget.post.description ?? '',
-                                  style: const TextStyle(color: Colors.grey),
-                                ),
-                              ),
-                            ),
-                          Row(
-                            children: [
-                              Row(
-                                children: [
-                                  IconButton(
-                                    onPressed: isGuest ? () {} : upvote,
-                                    icon: Icon(
-                                      Constants.up,
-                                      color:
-                                          widget.post.upVotes.contains(
-                                            user?.uid,
-                                          )
-                                          ? Pallete.blueColor
-                                          : null,
-                                    ),
-                                  ),
-                                  Text(
-                                    '${widget.post.upVotes.length - widget.post.downVotes.length == 0 ? 'Vote' : widget.post.upVotes.length - widget.post.downVotes.length}',
-                                    style: const TextStyle(fontSize: 17),
-                                  ),
-                                  IconButton(
-                                    onPressed: isGuest ? () {} : downvote,
-                                    icon: Icon(
-                                      Constants.down,
-                                      color:
-                                          widget.post.downVotes.contains(
-                                            user?.uid,
-                                          )
-                                          ? Pallete.redColor
-                                          : null,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              Row(
-                                children: [
-                                  IconButton(
-                                    onPressed: () => context.push(
-                                      '/post/${widget.post.id}/comments',
-                                    ),
-                                    icon: Icon(
-                                      Icons.comment,
-                                      color:
-                                          widget.post.upVotes.contains(
-                                            user?.uid,
-                                          )
-                                          ? Pallete.redColor
-                                          : null,
-                                    ),
-                                  ),
-                                  Text(
-                                    '${widget.post.commentCount == 0 ? 'Comment' : widget.post.commentCount}',
-                                    style: const TextStyle(fontSize: 17),
-                                  ),
-                                ],
-                              ),
-                              ref
-                                  .watch(
-                                    getUserCommunityByNameProvider(
-                                      widget.post.communityName,
-                                    ),
-                                  )
-                                  .when(
-                                    data: (community) {
-                                      if (community.mods.contains(user?.uid)) {
-                                        return IconButton(
-                                          onPressed: () =>
-                                              deletePost(ref, context),
-                                          icon: const Icon(
-                                            Icons.admin_panel_settings,
-                                          ),
-                                        );
-                                      } else {
-                                        return SizedBox.shrink();
-                                      }
-                                    },
-                                    error: (error, stackTrace) => Center(
-                                      child: ErrorText(text: error.toString()),
-                                    ),
-                                    loading: () =>
-                                        const Center(child: Loader()),
-                                  ),
-                              IconButton(
-                                onPressed: isGuest
-                                    ? () {}
-                                    : () => showDialog(
-                                        context: context,
-                                        builder: (context) {
-                                          return Dialog(
-                                            child: Padding(
-                                              padding: const EdgeInsets.all(20),
-                                              child: GridView.builder(
-                                                shrinkWrap: true,
-                                                gridDelegate:
-                                                    SliverGridDelegateWithFixedCrossAxisCount(
-                                                      crossAxisCount: 4,
-                                                    ),
-                                                itemCount: userAwards.length,
-                                                itemBuilder: (context, index) {
-                                                  final award =
-                                                      userAwards[index];
-                                                  final awardAsset =
-                                                      Constants.awards[award];
-                                                  if (awardAsset == null) {
-                                                    return const SizedBox.shrink();
-                                                  }
-
-                                                  return Padding(
-                                                    padding:
-                                                        const EdgeInsets.all(
-                                                          10.0,
-                                                        ),
-                                                    child: Image.asset(
-                                                      awardAsset,
-                                                    ),
-                                                  );
-                                                },
-                                              ),
-                                            ),
-                                          );
-                                        },
-                                      ),
-                                icon: const Icon(Icons.card_giftcard_outlined),
-                              ),
-                            ],
-                          ),
-                        ],
+                    Text(
+                      'r/${widget.post.communityName}',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.titleSmall?.copyWith(
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    GestureDetector(
+                      onTap: () => context.push('/u/${widget.post.uid}'),
+                      child: Text(
+                        'u/${widget.post.username}',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: theme.colorScheme.onSurfaceVariant,
+                        ),
                       ),
                     ),
                   ],
                 ),
               ),
+              if (widget.post.uid == user?.uid)
+                IconButton(
+                  tooltip: 'Delete post',
+                  visualDensity: VisualDensity.compact,
+                  constraints: const BoxConstraints(
+                    minWidth: 40,
+                    minHeight: 40,
+                  ),
+                  onPressed: isLoading ? null : () => deletePost(ref, context),
+                  icon: const Icon(Icons.delete_outline),
+                  color: Pallete.redColor,
+                ),
             ],
           ),
-        ),
-      ],
+          if (widget.post.awards.isNotEmpty) ...[
+            const SizedBox(height: 8),
+            SizedBox(
+              height: 26,
+              child: ListView.builder(
+                scrollDirection: Axis.horizontal,
+                itemCount: widget.post.awards.length,
+                itemBuilder: (context, index) {
+                  final award = widget.post.awards[index];
+                  final awardAsset = Constants.awards[award];
+                  if (awardAsset == null) {
+                    return const SizedBox.shrink();
+                  }
+                  return Padding(
+                    padding: const EdgeInsets.only(right: 4),
+                    child: Image.asset(awardAsset, height: 24),
+                  );
+                },
+              ),
+            ),
+          ],
+          const SizedBox(height: 10),
+          Text(
+            widget.post.title,
+            style: theme.textTheme.titleMedium?.copyWith(
+              fontWeight: FontWeight.bold,
+              height: 1.3,
+            ),
+          ),
+          if (isTypeImage)
+            Padding(
+              padding: const EdgeInsets.only(top: 12),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(10),
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxHeight: 440),
+                  child: Image.network(
+                    widget.post.link!,
+                    width: double.infinity,
+                    fit: BoxFit.contain,
+                    loadingBuilder: (context, child, progress) {
+                      if (progress == null) return child;
+                      return const SizedBox(
+                        height: 220,
+                        child: Center(child: CircularProgressIndicator()),
+                      );
+                    },
+                    errorBuilder: (context, error, stackTrace) =>
+                        const SizedBox(
+                          height: 180,
+                          child: Center(
+                            child: Icon(Icons.image_not_supported_outlined),
+                          ),
+                        ),
+                  ),
+                ),
+              ),
+            ),
+          if (isTypeLink)
+            Padding(
+              padding: const EdgeInsets.only(top: 12),
+              child: AnyLinkPreview(
+                displayDirection: UIDirection.uiDirectionHorizontal,
+                link: widget.post.link!,
+              ),
+            ),
+          if (isTypeText && (widget.post.description?.isNotEmpty ?? false))
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: Text(
+                widget.post.description!,
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                  height: 1.45,
+                ),
+              ),
+            ),
+          const SizedBox(height: 8),
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: 4,
+            runSpacing: 4,
+            children: [
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  IconButton(
+                    tooltip: 'Upvote',
+                    visualDensity: VisualDensity.compact,
+                    constraints: const BoxConstraints(
+                      minWidth: 40,
+                      minHeight: 40,
+                    ),
+                    padding: EdgeInsets.zero,
+                    onPressed: isGuest ? null : upvote,
+                    icon: Icon(
+                      Constants.up,
+                      color: widget.post.upVotes.contains(user?.uid)
+                          ? Pallete.blueColor
+                          : null,
+                    ),
+                  ),
+                  Text(
+                    score == 0 ? 'Vote' : '$score',
+                    style: theme.textTheme.labelLarge,
+                  ),
+                  IconButton(
+                    tooltip: 'Downvote',
+                    visualDensity: VisualDensity.compact,
+                    constraints: const BoxConstraints(
+                      minWidth: 40,
+                      minHeight: 40,
+                    ),
+                    padding: EdgeInsets.zero,
+                    onPressed: isGuest ? null : downvote,
+                    icon: Icon(
+                      Constants.down,
+                      color: widget.post.downVotes.contains(user?.uid)
+                          ? Pallete.redColor
+                          : null,
+                    ),
+                  ),
+                ],
+              ),
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  IconButton(
+                    tooltip: 'Comments',
+                    visualDensity: VisualDensity.compact,
+                    constraints: const BoxConstraints(
+                      minWidth: 40,
+                      minHeight: 40,
+                    ),
+                    padding: EdgeInsets.zero,
+                    onPressed: () =>
+                        context.push('/post/${widget.post.id}/comments'),
+                    icon: const Icon(Icons.mode_comment_outlined),
+                  ),
+                  Text(
+                    widget.post.commentCount == 0
+                        ? 'Comment'
+                        : '${widget.post.commentCount}',
+                    style: theme.textTheme.labelLarge,
+                  ),
+                ],
+              ),
+              ref
+                  .watch(
+                    getUserCommunityByNameProvider(widget.post.communityName),
+                  )
+                  .when(
+                    data: (community) {
+                      if (community.mods.contains(user?.uid)) {
+                        return IconButton(
+                          tooltip: 'Delete as moderator',
+                          visualDensity: VisualDensity.compact,
+                          constraints: const BoxConstraints(
+                            minWidth: 40,
+                            minHeight: 40,
+                          ),
+                          onPressed: isLoading
+                              ? null
+                              : () => deletePost(ref, context),
+                          icon: const Icon(Icons.admin_panel_settings_outlined),
+                        );
+                      }
+                      return const SizedBox.shrink();
+                    },
+                    error: (error, stackTrace) =>
+                        Center(child: ErrorText(text: error.toString())),
+                    loading: () =>
+                        const SizedBox(width: 24, height: 24, child: Loader()),
+                  ),
+              IconButton(
+                tooltip: 'Give an award',
+                visualDensity: VisualDensity.compact,
+                constraints: const BoxConstraints(minWidth: 40, minHeight: 40),
+                onPressed: isLoading || isGuest || userAwards.isEmpty
+                    ? null
+                    : () => showDialog<void>(
+                        context: context,
+                        builder: (dialogContext) => AlertDialog(
+                          title: const Text('Give an award'),
+                          content: SizedBox(
+                            width: 280,
+                            height: 220,
+                            child: GridView.builder(
+                              gridDelegate:
+                                  const SliverGridDelegateWithFixedCrossAxisCount(
+                                    crossAxisCount: 4,
+                                    mainAxisSpacing: 8,
+                                    crossAxisSpacing: 8,
+                                  ),
+                              itemCount: userAwards.length,
+                              itemBuilder: (context, index) {
+                                final award = userAwards[index];
+                                final awardAsset = Constants.awards[award];
+                                if (awardAsset == null) {
+                                  return const SizedBox.shrink();
+                                }
+                                return InkWell(
+                                  borderRadius: BorderRadius.circular(8),
+                                  onTap: () {
+                                    awardPost(award);
+                                    Navigator.of(dialogContext).pop();
+                                  },
+                                  child: Padding(
+                                    padding: const EdgeInsets.all(8),
+                                    child: Image.asset(awardAsset),
+                                  ),
+                                );
+                              },
+                            ),
+                          ),
+                          actions: [
+                            TextButton(
+                              onPressed: () =>
+                                  Navigator.of(dialogContext).pop(),
+                              child: const Text('Cancel'),
+                            ),
+                          ],
+                        ),
+                      ),
+                icon: const Icon(Icons.card_giftcard_outlined),
+              ),
+            ],
+          ),
+        ],
+      ),
     );
   }
 }

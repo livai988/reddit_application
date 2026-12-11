@@ -131,17 +131,23 @@ class PostRepository {
 
   FutureVoid awardPost(PostModel post, String award, String senderId) async {
     try {
-      await _users.doc(senderId).update({
-        'awards': FieldValue.arrayRemove([award]),
-      });
-
-      await _posts.doc(post.id).update({
+      final batch = _firestore.batch();
+      batch.update(_posts.doc(post.id), {
         'awards': FieldValue.arrayUnion([award]),
       });
-
-      await _posts.doc(post.uid).update({
-        'awards': FieldValue.arrayUnion([award]),
-      });
+      if (senderId == post.uid) {
+        batch.update(_users.doc(post.uid), {
+          'awards': FieldValue.arrayUnion([award]),
+        });
+      } else {
+        batch.update(_users.doc(senderId), {
+          'awards': FieldValue.arrayRemove([award]),
+        });
+        batch.update(_users.doc(post.uid), {
+          'awards': FieldValue.arrayUnion([award]),
+        });
+      }
+      await batch.commit();
       return right(null);
     } on FirebaseException catch (e) {
       return left(Failure(e.toString()));

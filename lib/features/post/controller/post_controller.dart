@@ -267,14 +267,43 @@ class PostController extends _$PostController {
     required PostModel post,
     required String award,
   }) async {
-    final user = ref.read(userProfileProvider).value!;
+    final keepAliveLink = ref.keepAlive();
+    try {
+      state = const AsyncValue.loading();
+      final result = await AsyncValue.guard(() async {
+        final user = ref
+            .read(userProfileProvider)
+            .whenOrNull(data: (user) => user);
+        if (user == null) {
+          throw Failure('You must be signed in to give an award');
+        }
+        if (!user.awards.contains(award)) {
+          throw Failure('You do not have this award');
+        }
 
-    final res = await _postRepository.awardPost(post, award, user.uid);
+        final res = await _postRepository.awardPost(post, award, user.uid);
+        res.fold((failure) => throw failure, (_) {});
+        if (!ref.mounted) return;
 
-    res.fold((l) => throw l, ((r) {
-      ref
-          .read(userProfileControllerProvider.notifier)
-          .updateUserKarma(UserKarma.awardPost);
-    }));
+        if (user.uid != post.uid) {
+          ref
+              .read(userProfileProvider.notifier)
+              .updateUserProfile(
+                user.copyWith(
+                  awards: user.awards
+                      .where((userAward) => userAward != award)
+                      .toList(),
+                ),
+              );
+        }
+
+        await ref
+            .read(userProfileControllerProvider.notifier)
+            .updateUserKarma(UserKarma.awardPost);
+      });
+      if (ref.mounted) state = result;
+    } finally {
+      keepAliveLink.close();
+    }
   }
 }
